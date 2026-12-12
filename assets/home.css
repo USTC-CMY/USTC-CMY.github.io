@@ -3,7 +3,7 @@
   display: grid;
   align-items: center;
   min-height: min(32vw, 620px);
-  background: #f9e8d2 url('garden.png') center / cover no-repeat;
+  background: #f9e8d2 url('garden.webp') center / cover no-repeat;
 }
 .intro div { width: var(--column); margin: auto; }
 h1 { font: 500 clamp(52px, 6.1vw, 110px)/1.2 KaiTi, STKaiti, var(--serif); letter-spacing: .1em; margin: 0; }
@@ -29,7 +29,7 @@ h3 { font: 600 clamp(22px, 2.2vw, 32px)/1.5 var(--serif); margin: 5px 0 8px; }
   .intro {
     min-height: 0;
     padding: 30px 0 52vw;
-    background-image: linear-gradient(#f9e8d2, transparent 24%), url('garden.png');
+    background-image: linear-gradient(#f9e8d2, transparent 24%), url('garden.webp');
     background-size: 153% auto;
     background-position: right bottom;
   }
