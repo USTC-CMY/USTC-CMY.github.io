@@ -1,0 +1,42 @@
+[aria-current="page"] { color: var(--seal); }
+.intro {
+  display: grid;
+  align-items: center;
+  min-height: min(32vw, 620px);
+  background: #f9e8d2 url('garden.png') center / cover no-repeat;
+}
+.intro div { width: var(--column); margin: auto; }
+h1 { font: 500 clamp(52px, 6.1vw, 110px)/1.2 KaiTi, STKaiti, var(--serif); letter-spacing: .1em; margin: 0; }
+.intro p { color: #694434; font: 18px/2 var(--serif); letter-spacing: .1em; margin-top: 18px; }
+#posts { display: block; padding-block: clamp(38px, 4vw, 70px) 70px; }
+h2 { display: flex; align-items: center; gap: 20px; font-size: 23px; }
+h2::before { width: 8px; height: 8px; background: var(--seal); transform: rotate(45deg); border: 0; margin: 0; }
+h2::after { content: ''; height: 1px; background: var(--rule); flex: 1; }
+.entry {
+  display: grid;
+  grid-template-columns: 26% 1fr auto;
+  align-items: center;
+  gap: 4%;
+  margin-top: 28px;
+}
+.entry img { aspect-ratio: 1.8; object-fit: cover; object-position: right; }
+h3 { font: 600 clamp(22px, 2.2vw, 32px)/1.5 var(--serif); margin: 5px 0 8px; }
+.entry p { margin: 0; font-size: 15px; line-height: 1.85; }
+.entry span { font: 18px var(--serif); writing-mode: vertical-rl; letter-spacing: .24em; color: var(--seal); border: 1px solid; padding: 12px 7px 8px; }
+.entry:hover span { background: var(--seal); color: var(--paper); }
+@media (max-width: 760px) {
+  nav { gap: 12px; font-size: 13px; }
+  .intro {
+    min-height: 0;
+    padding: 30px 0 52vw;
+    background-image: linear-gradient(#f9e8d2, transparent 24%), url('garden.png');
+    background-size: 153% auto;
+    background-position: right bottom;
+  }
+  h1 { font-size: 52px; }
+  .intro p { font-size: 14px; margin-top: 8px; }
+  .entry { grid-template-columns: 1fr auto; gap: 18px 8px; }
+  .entry img { grid-column: 1 / -1; max-width: none; aspect-ratio: 2.7; }
+  .entry span { font-size: 15px; padding-inline: 8px 5px; }
+  .entry p { font-size: 14px; }
+}
