@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ustc-cmy.github.io/sitemap.xml
