@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -30,5 +31,20 @@ jobs:
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
+      # 分支自动部署也会写入同一个 Pages 站点，确保最新构建最后发布。
+      - name: Wait for the branch deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..60}; do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0].status // "absent"')
+            if [[ "$status" == completed || ( "$status" == absent && "$attempt" -ge 4 ) ]]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Branch deployment still active" >&2
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
