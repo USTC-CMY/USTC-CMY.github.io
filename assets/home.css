@@ -29,7 +29,7 @@ h3 { font: 600 clamp(22px, 2.2vw, 32px)/1.5 var(--serif); margin: 5px 0 8px; }
   .intro {
     min-height: 0;
     padding: 30px 0 52vw;
-    background-image: linear-gradient(#f9e8d2, transparent 24%), url('garden.webp');
+    background-image: linear-gradient(#f9e8d2, transparent 24%), url('garden-small.webp');
     background-size: 153% auto;
     background-position: right bottom;
   }

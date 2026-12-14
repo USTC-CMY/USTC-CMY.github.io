@@ -39,6 +39,8 @@ summary::after {
   margin-left: 10px;
 }
 .contents {
+  max-height: 70vh;
+  overflow: auto;
   position: absolute;
   z-index: 1;
   top: 100%;
@@ -54,7 +56,7 @@ summary::after {
 .cover {
   display: grid;
   min-height: min(33.33vw, 640px);
-  background: #f6e6d0 url('blossoms.webp') center / cover no-repeat;
+  background: #f6e6d0 var(--art, url('blossoms.webp')) center / cover no-repeat;
 }
 .cover div { align-self: center; }
 time, footer { font-size: 14px; color: #676158; letter-spacing: .06em; }
@@ -84,11 +86,40 @@ img { display: block; width: 100%; height: auto; border-radius: 3px; }
     background-size: 173% auto;
     background-position: right bottom;
     padding: 36px 0 59vw;
-    background-image: linear-gradient(#f6e6d0, transparent 20%), url('blossoms.webp');
+    background-image: linear-gradient(#f6e6d0, transparent 20%), var(--art, url('blossoms-small.webp'));
   }
   h1 { font-size: min(8.6vw, 44px); margin: 10px 0 16px; }
   section { grid-template-columns: 1fr; gap: 26px; padding-block: 42px; }
   img { max-width: 500px; margin: auto; }
   p { font-size: 16px; }
   footer { font-size: 12px; }
+}
+
+article section:not(:has(> img)) { display: block; max-width: 44rem; }
+article section div { min-width: 0; overflow-wrap: anywhere; }
+article section a { color: var(--seal); text-decoration: underline; }
+pre { overflow: auto; }
+article section img { cursor: zoom-in; }
+dialog { border: 0; padding: 0; background: transparent; }
+dialog::backdrop { background: rgb(28 17 13 / 85%); }
+dialog img { width: min(90vw, 960px); max-width: none; max-height: 85vh; object-fit: contain; cursor: zoom-out; }
+dialog button { position: fixed; top: 12px; right: 12px; padding: 10px; cursor: pointer; }
+.missing { margin: 20vh auto; text-align: center; }
+.missing a { color: var(--seal); text-decoration: underline; }
+@media (min-width: 761px) {
+  .cover h1 { max-width: 10em; overflow-wrap: anywhere; }
+}
+@supports (animation-timeline: scroll()) {
+  article::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 2;
+    background: var(--seal);
+    transform-origin: left;
+    animation: reading linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
